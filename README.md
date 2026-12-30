@@ -55,3 +55,22 @@ coverage run --source='.' manage.py test
 coverage report
 flake8 .
 ```
+
+## Запуск через Docker Compose
+
+1. Убедитесь, что в корне проекта создан файл `.env` на основе `.env.template` (в качестве хостов укажите `POSTGRES_HOST=db` и `CELERY_BROKER_URL=redis://redis:6379/0`).
+2. Соберите образы и запустите все контейнеры единой командой:
+   ```bash
+   docker-compose up -d --build
+   ```
+3. Проверьте статус контейнеров (все 5 сервисов должны быть в статусе `Up`):
+   ```bash
+   docker-compose ps
+   ```
+4. После запуска приложение и документация доступны по адресам:
+   * Swagger UI: `http://localhost:8000/swagger/`
+   * Redoc: `http://localhost:8000/redoc/`
+5. Для остановки контейнеров выполните:
+   ```bash
+   docker-compose down
+   ```

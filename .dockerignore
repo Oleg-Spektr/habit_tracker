@@ -1,0 +1,11 @@
+.venv/
+venv/
+.git/
+.gitignore
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+.coverage
+htmlcov/
+celerybeat-schedule*
